@@ -1,8 +1,8 @@
-# Validation Guide: Smoke Testing Bulk Throughput Test API, Scheduler, and Throughput Worker
+# Bulk Throughput Test API, Scheduler, and Device Worker
 
 | Document Information | Details |
 | --- | --- |
-| **Document Type** | REST API validation guide (token auth, GET, POST, DELETE) |
+| **Document Type** | Task-based API Guide; SOP |
 
 ## 1. Introduction
 
@@ -10,15 +10,15 @@ This page covers validation for three related components:
 
 1. **Throughput Test API.** A list of API endpoints that manage schedule requests for devices. The bulk worker runs those tests programmatically, and the API exposes the test schedules and jobs back to a calling system.
 2. **Throughput Test Scheduler.** This service chooses devices based on their schedules and distributes the tests within each test window.
-3. **Throughput Worker.** This service picks up the devices scheduled in the `test_jobs` table, works them, and reports results to the database and to Kafka.
+3. **Device Worker.** This service picks up the devices scheduled in the `test_jobs` table, works them, and reports results to the database and to Kafka.
 
 ### 1.1 Prerequisites
 
-- Access to the team password managerC
+- Access to the team password manager
 - Access to a locally installed terminal (for example, MobaXterm or PuTTY)
 - Ability to run a `base64` command to get the basic auth value and token
 - Access to the management application
-- Access to the device management system
+- Access to the ACS (device management system)
 
 ### 1.2 Environment and Server Info
 
@@ -26,19 +26,19 @@ Environment and server details are on the internal network details pages for eac
 
 ### 1.3 Related Documentation
 
-1. Throughput Test Bulk Schedule Orchestrator overview `[Link removed]`
-2. Device information pages for each test environment `[Links removed]`
+1. Throughput Test Bulk Schedule Coordinator overview `[Link removed]`
+2. Device information pages for each test environment `[Link removed]`
 
 
-## 3. Smoke Testing
+## 2. Smoke Testing
 
 This section gives you a quick test of the key functions of the three components.
 
-### 3.1 Throughput Test API
+### 2.1 Throughput Test API
 
-#### 3.1.1 Obtain a Username, Password, and Temporary Token
+#### 2.1.1 Obtain a Username, Password, and Temporary Token
 
-1. **Navigate** to the team password manager and **search** for "throughput-test." You see usernames similar to `service-example-user`.
+1. **Navigate** to the team password manager and **search** for "throughput-test." You see usernames similar to `svc-throughput-test-worker`.
 2. **Copy** the username and password you need.
 3. **Open** your terminal and **log in** to the management server.
 4. **Replace** the placeholder text with the username and password you copied. This command turns them into a base64 string.
@@ -49,7 +49,7 @@ This section gives you a quick test of the key functions of the three components
 
    ```bash
    # Example
-   echo -n "svc-example-worker:<password>" | base64
+   echo -n "svc-throughput-test-worker:<password>" | base64
    ```
 5. **Copy** the string of letters and numbers the command returns.
 6. **Run** this call to generate the temporary token.
@@ -64,7 +64,7 @@ This section gives you a quick test of the key functions of the three components
    > **Note**
    > Tokens expire. If a call fails, repeat these steps to generate a new token.
 
-#### 3.1.2 Schedule a Device
+#### 2.1.2 Schedule a Device
 
 ##### Confirm whether your device is already scheduled
 
@@ -88,14 +88,14 @@ Your device must meet these requirements to be manageable:
 - The device is manageable in the ACS
 
 1. **Log in** to the application for your environment.
-2. **Click** the "Utilities" drop-down and **select** "Throughput Lookup."
+2. **Click** the "Utilities" drop-down and **select** "Device Lookup."
 3. **Paste** the MAC address you copied from the device information page.
 4. **Click** the "Submit" button.
-5. On the "Profile" tab, confirm the result returns an IPv6 address.
-6. **Click** the "Profile Info" tab and look at the "Device Type Details" row.
+5. On the "General" tab, confirm the result returns an IPv6 address.
+6. **Click** the "Vendor Info" tab and look at the "Device Type Detailed" row.
 7. Confirm the row shows a residential service type.
 8. **Copy** the model number and the firmware version, and **save** them in a notepad.
-9. **Click** the "Device Sort" drop-down on the left side and **select** "All Data Board."
+9. **Click** the "Device Catalog" drop-down on the left side and **select** "Device Records."
 10. **Paste** the model number and **click** the "Search" button.
 11. **Click** the "Show Firmware" button on the right.
 12. **Press** Ctrl+F (Cmd+F on Mac) and **search** for the firmware version.
@@ -105,7 +105,7 @@ Your device must meet these requirements to be manageable:
 16. **Click** the MAC address that displays in the "Device Serial #" column.
 17. Confirm you see a green indicator. It means the device is manageable.
 
-#### 3.1.3 Schedule Your Device
+#### 2.1.3 Schedule Your Device
 
 1. **Run** this POST call with your temporary token and MAC address. **Update** the `requested_by` line.
 
@@ -116,7 +116,7 @@ Your device must meet these requirements to be manageable:
    --data '{
      "device_mac": "<mac-address>",
      "time_windows": [{"begin_hour": 12, "end_hour": 23, "test_count": 3}],
-     "tz": "mst",
+     "tz": "utc",
      "headend": "<headend-name>",
      "node": "unknown",
      "service_group": "unknown",
@@ -128,7 +128,7 @@ Your device must meet these requirements to be manageable:
    > **Note**
    > This call sets the device schedule to end after 3 days. It is meant for testing general function.
 
-#### 3.1.4 Delete a Scheduled Device
+#### 2.1.4 Delete a Scheduled Device
 
 This call is optional. Use it if you need to delete a scheduled device.
 
@@ -139,7 +139,7 @@ This call is optional. Use it if you need to delete a scheduled device.
    --header 'Authorization: Bearer <token>'
    ```
 
-### 3.2 Throughput Test Scheduler and Device Worker
+### 2.2 Throughput Test Scheduler and Device Worker
 
 **Paste** the MAC address in the Splunk dashboard linked below. Check the most recent timestamps in the Device Worker Logs for both Upload and Download completion. If you do not see both Upload and Download messages, you need to troubleshoot further.
 
