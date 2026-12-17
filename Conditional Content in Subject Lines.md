@@ -1,5 +1,5 @@
 The Conditional Content feature can be used to display different subject lines depending on the value of a contact field. 
-![Figure 1. Upgrade Coordinator architecture and data flow](github-image-test.png)
+![Figure 1. Upgrade Coordinator architecture and data flow](github image test.png)
 **Example**
 Custom contact field ‘Language’.
 The subject line will display differently based on the value of the field Language.
