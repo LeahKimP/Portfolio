@@ -1,4 +1,4 @@
-{workflow:name=Documentation test (ITLS APW Workflow copy 1)|label=itlsapwdocumentation}
+{workflow:name=Documentation test |label=Documentationworkflow}
     {description}
         Simple approvals workflow with two states (Draft and Approved). Staff edit pages but a change to a page is not visible to non-team members until someone in the edit team approves it.
     {description}
