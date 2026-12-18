@@ -1,0 +1,70 @@
+{workflow:name=Documentation test |label=Documentationworkflow}
+    {description}
+        Simple approvals workflow with two states (Draft and Approved). Staff edit pages but a change to a page is not visible to non-team members until someone in the edit team approves it.
+    {description}
+    {workflowparameter:Document-Type|options=general information,validation,job aide,troubleshooting,miscellaneous,standards,monitoring,tools|type=list}
+        
+    {workflowparameter}
+    {workflowparameter:Team-Reviewer|type=user}
+        p1234567
+    {workflowparameter}
+    {workflowparameter:Team-Name|options=Team1,Team2,Team3|type=list}
+        Team1
+    {workflowparameter}
+    {workflowparameter:Page-Description}
+        
+    {workflowparameter}
+    {workflowparameter:Page-Owner|type=user}
+        p1234567
+    {workflowparameter}
+    {workflowparameter:Leah Penland|type=user}
+        p1234567
+    {workflowparameter}
+    {state:In Review|approved=Approved|colour=#0052CC|duedate=P14D|final=true|rejected=Rejected}
+        {approval:Review|description=Initial team review|user=p1234567}
+    {state}
+    {state:Approved|colour=#14892C|duedate=P6M|expired=Expired|updated=In Review}
+        {approval:Team approval|user=p1234567}
+    {state}
+    {state:Rejected|colour=#FF5630|duedate=P6M|taskable=true|updated=In Review}
+        {task:name=Review page for necessary updates|assignee=p1234567|duedate=P14D}
+    {state}
+    {state:Expired|colour=#ffab00|expired=In Review|taskable=true|updated=In Review}
+    {state}
+    {trigger:pageparameterupdate|parameter=Team-Name|state=Approved}
+        {send-email:user=p1234567|Subject=Your recent @Team approval@ approval}
+        The parameters for @page@ which was created by @author@ have changed.
+        {send-email}
+    {trigger}
+    {trigger:statechanged|state=In Review}
+        {set-message:style=warning|state=In Review}
+        WARNING! This document is in review.
+        {set-message}
+        {send-email:user=p1234567|Subject=Your recent @approvalname@ approval}
+        The state for @page@ which was created by @author@ is in review
+        {send-email}
+    {trigger}
+    {trigger:statechanged|state=Approved}
+        {remove-label:expired}
+        {set-message:style=success|duedate=P6M}
+        This document has been *Approved*.
+        {set-message}
+        {send-email:user=p1234567|Subject=Your recent @approvalname@ approval}
+        The state changed to Approved for @page@ which was created by @author@
+        {send-email}
+    {trigger}
+    {trigger:stateexpired|state=Expired}
+        WARNING! This document is *Expired*.
+        {set-message}
+        {send-email:address=p1234567|subject=Document has Expired, please review!}
+        Hello,
+        
+        This email is to notify you that your document titled *'@page@'* has *Expired*.
+        
+        At your earliest convenience, please review, update, and submit the document for approval or retirement.
+        
+        Thank you!
+        {send-email}
+    {trigger}
+{workflow}
+
