@@ -2,8 +2,8 @@
 
 **Domain:** Telecommunications / Network Infrastructure  
 **Document Type:** Standard Operating Procedure (SOP) & CLI Reference  
-**Audience:** Network operations engineers, lab support teams, and peer reviewers  
-**Sample:** [View the sanitized DHCP Scope & Prefix SOP →](DHCP Scope Prefix CLI Job Aid.md)
+**Audience:** System Engineers  
+**Sample:** [View the sanitized DHCP Scope & Prefix SOP →](../samples/dhcp-scope-prefix-cli.md)
 
 ## Problem
 Manual IPv4 scope and IPv6 prefix changes across dual DHCP servers carry significant outage risk. Without clear command dependencies, failover sync enforcement, and credential-handling rules, operators can leave servers out of sync, expose passwords in shell history, or stall change tickets waiting on inconsistent peer reviews.
@@ -22,4 +22,4 @@ Manual IPv4 scope and IPv6 prefix changes across dual DHCP servers carry signifi
 * Peer-review approval/rejection loop and failover sync checklist
 
 ## Outcome
-* Standardized change-ticket evidence and peer-review handoffs across dual-server DHCP operations, reducing `[out-of-sync failover issues / review rework]` by `[X%]`. *(Replace with your verified metric or qualitative note.)*
+* Standardized change-ticket evidence and peer-review handoffs across dual-server DHCP operations, reducing out-of-sync failover issues and review rework for 11 engineers.
