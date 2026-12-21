@@ -2,7 +2,7 @@
 
 **Domain:** Telecommunications / Backend API & Distributed Systems  
 **Document Type:** Task-Based API Guide & Validation SOP  
-**Audience:** System engineers, backend developers, and lab operations teams  
+**Audience:** System Engineers  
 **Sample:** [View the sanitized Bulk Throughput Test API Guide →](../samples/throughput-test-api.md)
 
 ## Problem
