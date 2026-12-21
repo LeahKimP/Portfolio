@@ -3,7 +3,8 @@
 **Domain:** Marketing Technology (Martech) / SaaS Enablement  
 **Document Type:** Internal Reference Guide & Feature Matrix (Zendesk Guide)  
 **Audience:** Customer Experience (CX), Sales, and Customer Success Managers (CSMs)  
-**Sample:** [View the polished feature matrix excerpt →](../samples/pricing-packaging-excerpt.md)
+**Sample:** [View the polished feature matrix excerpt →](https://github.com/LeahKimP/Portfolio/blob/main/Writing%20Samples/Pricing%20%26%20Packaging%20Features%20and%20Value%20Add%20-%20CX%20CheatSheet.md)
+
 
 ## Problem
 Following a major pricing and packaging update spanning **100+ features** across four core tiers (`Enterprise`, `Professional`, `Plus`, `Starter`) and multiple paid add-ons (`Pipelines`, `Sales Engagement`, `SMS`, `Transactional Email`, `Custom Report`), CX, Sales, and CSM teams lacked a single, scannable reference for live customer calls.
