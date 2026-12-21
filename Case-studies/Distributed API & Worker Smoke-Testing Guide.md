@@ -3,7 +3,8 @@
 **Domain:** Telecommunications / Backend API & Distributed Systems  
 **Document Type:** Task-Based API Guide & Validation SOP  
 **Audience:** System Engineers  
-**Sample:** [View the sanitized Bulk Throughput Test API Guide →](../samples/throughput-test-api.md)
+**Sample:** [View the sanitized Bulk Throughput Test API Guide →](https://github.com/LeahKimP/Portfolio/blob/main/Writing%20Samples/Bulk%20Throughput%20Test%20API%2C%20Scheduler%2C%20and%20Device%20Worker.md)
+
 
 ## Problem
 Validating bulk throughput testing requires coordinating three interdependent components—a **Throughput Test API**, a **Scheduler**, and a **Device Worker** reporting to a database and Kafka—plus prerequisite checks across an internal management app and ACS. Engineers lacked a single, linear runbook to confirm auth, device eligibility, scheduling, cleanup, and worker logs without chasing tribal knowledge.
